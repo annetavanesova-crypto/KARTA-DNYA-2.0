@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Анна Гацко | Магия перемен — Таро Уэйта</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg1:#09030f;--bg2:#1b0730;--bg3:#073d34;
+  --gold:#d4af37;--goldLight:#ffe39a;
+  --text:#f7edd7;--muted:#c9bddf;--glass:rgba(255,255,255,.06);
+}
+body.light-theme{
+  --bg1:#fff7ea;
+  --bg2:#efe2ff;
+  --bg3:#dff8ef;
+  --gold:#b47a12;
+  --goldLight:#7a4a00;
+  --text:#25142f;
+  --muted:#59426b;
+  --glass:rgba(255,255,255,.82);
+}
+body{
+  font-family:'Inter',sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(128,75,212,.28), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(15,122,102,.25), transparent 34%),
+    linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+  min-height:100vh;color:var(--text);overflow-x:hidden;transition:.45s ease;
+  letter-spacing:.01em;
+}
+body.light-theme{
+  background:
+    radial-gradient(circle at 10% 5%, rgba(122,74,181,.22), transparent 32%),
+    radial-gradient(circle at 90% 10%, rgba(10,126,98,.22), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(180,122,18,.18), transparent 42%),
+    linear-gradient(135deg,var(--bg1),var(--bg2) 48%,var(--bg3));
+}
+body::before{content:'';position:fixed;inset:0;background:url('https://www.transparenttextures.com/patterns/stardust.png');opacity:.13;pointer-events:none}
+body.light-theme::before{opacity:.08}
+.glow{position:fixed;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,220,120,.1),transparent 68%);filter:blur(90px);pointer-events:none;animation:floatGlow 16s ease-in-out infinite}
+body.light-theme .glow{background:radial-gradient(circle,rgba(180,122,18,.20),transparent 68%);filter:blur(100px)}
+.glow.one{top:-240px;left:-160px}.glow.two{bottom:-240px;right:-180px;animation-delay:8s}
+@keyframes floatGlow{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,-40px)}}
+.container{max-width:1320px;margin:auto;padding:34px 24px 80px;position:relative;z-index:2}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px;gap:16px}
+.brand{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.1vw,36px);font-weight:700;color:var(--goldLight);line-height:1.08;max-width:760px;text-wrap:balance}
+.theme-toggle{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--goldLight));color:#1d0736;border:1px solid rgba(255,255,255,.35);box-shadow:0 18px 40px rgba(0,0,0,.32);font-size:22px;cursor:pointer}
+.hero{text-align:center;padding:30px 20px 58px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(58px,8vw,94px);line-height:.95;margin-bottom:20px;color:var(--goldLight);text-shadow:0 0 40px rgba(255,215,120,.18);text-wrap:balance;letter-spacing:-.02em}
+.hero p{max-width:860px;margin:auto;font-size:clamp(16px,1.55vw,19px);line-height:1.85;color:var(--muted);text-wrap:pretty}
+.hero-buttons{display:flex;justify-content:center;gap:16px;margin-top:34px;flex-wrap:wrap}
+.hero-btn,.main-btn,.theme-btn{border:none;cursor:pointer;transition:.25s ease;font-family:'Inter',sans-serif}
+.hero-btn{padding:17px 27px;border-radius:999px;font-size:15px;font-weight:700}
+.gold-btn,.main-btn{background:linear-gradient(135deg,var(--gold),var(--goldLight));color:#210d18;box-shadow:0 10px 30px rgba(255,215,120,.2);font-weight:700}
+body.light-theme .gold-btn,body.light-theme .main-btn,body.light-theme .theme-btn.active,body.light-theme .small-action.gold-mini{background:linear-gradient(135deg,#b47a12,#f4d27a);color:#26102f;box-shadow:0 14px 30px rgba(180,122,18,.22)}
+.glass-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,225,145,.12);backdrop-filter:blur(12px);color:var(--text)}
+body.light-theme .glass-btn,body.light-theme .theme-btn,body.light-theme .small-action,body.light-theme .social-links a{background:rgba(255,255,255,.62);border:1px solid rgba(122,74,181,.18);color:#25142f}
+.hero-btn:hover,.main-btn:hover,.theme-btn:hover{transform:translateY(-2px)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:24px}
+.about-card,.panel{background:var(--glass);backdrop-filter:blur(16px);border:1px solid rgba(255,225,145,.14);border-radius:32px;box-shadow:0 18px 64px rgba(0,0,0,.28);position:relative;overflow:hidden}
+body.light-theme .about-card,body.light-theme .panel,body.light-theme .social-panel{border:1px solid rgba(122,74,181,.20);box-shadow:0 22px 58px rgba(83,50,118,.18), inset 0 0 32px rgba(255,255,255,.45)}
+body.light-theme .about-card::before,body.light-theme .panel::before{background:linear-gradient(135deg,rgba(180,122,18,.12),rgba(255,255,255,.16) 42%,transparent 72%)}
+.about-card{padding:30px}.panel{padding:30px}
+.about-card::before,.panel::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.05),transparent 58%);pointer-events:none}
+.about-card h3,.panel h2{font-family:'Cormorant Garamond',serif;color:var(--goldLight)}
+.about-card h3{font-size:clamp(32px,3.2vw,40px);margin-bottom:14px;line-height:1.05;text-wrap:balance}.panel h2{font-size:clamp(34px,3.6vw,46px);margin-bottom:10px;line-height:1.06;text-wrap:balance}
+.about-card p,.panel-sub{line-height:1.78;color:var(--muted);text-wrap:pretty}.about-card p{font-size:16px}.panel-sub{font-size:15px;margin-bottom:24px}
+.layout{display:grid;grid-template-columns:minmax(360px,.92fr) minmax(520px,1.28fr);gap:24px;align-items:start}.panel{min-width:0}
+.main-btn{width:100%;padding:18px;border-radius:999px;font-size:16px}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.theme-btn{padding:15px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,225,145,.12);color:var(--text);line-height:1.25;min-height:54px}
+.theme-btn.active{background:linear-gradient(135deg,var(--gold),var(--goldLight));color:#210d18;font-weight:700}
+.loading{text-align:center;padding:26px 0;line-height:2;font-size:16px;color:var(--muted);animation:pulse 1.25s infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.cards{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:24px 0}.card{width:170px;height:270px;perspective:1000px}.daily-card{width:220px;height:340px}.card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.2,.7,.25,1)}.card.flipped .card-inner{transform:rotateY(180deg)}
+.card-front,.card-back{position:absolute;inset:0;border-radius:24px;backface-visibility:hidden;overflow:hidden;border:1px solid rgba(255,225,145,.22);box-shadow:0 20px 45px rgba(0,0,0,.35)}
+.card-front{background:radial-gradient(circle at 50% 22%, rgba(255,240,163,.22), transparent 38%),linear-gradient(160deg,#2b0d45,#0b211c);display:grid;place-items:center;font-size:70px;color:rgba(255,235,170,.16)}
+.card-back{transform:rotateY(180deg);background:#12051f}.card-back img{width:100%;height:100%;object-fit:cover;display:block}.fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:18px;background:radial-gradient(circle at 50% 20%, rgba(255,240,163,.22), transparent 40%),linear-gradient(160deg,#2b0d45,#0b211c);color:var(--goldLight);font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.15}.fallback small{font-family:'Inter',sans-serif;color:var(--muted);font-size:12px;margin-top:10px;line-height:1.35}
+.result{margin-top:24px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.05);border-radius:28px;padding:30px;animation:fade .5s ease}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.message-card{padding:24px;border-radius:24px;background:linear-gradient(135deg,rgba(255,220,120,.12),rgba(255,255,255,.03));border:1px solid rgba(255,220,120,.14);margin-bottom:22px;position:relative;overflow:hidden}
+body.light-theme .message-card{background:linear-gradient(135deg,rgba(180,122,18,.13),rgba(255,255,255,.72));border:1px solid rgba(180,122,18,.26)}.message-card::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent,rgba(255,240,163,.08),transparent);transform:translateX(-120%);animation:shimmer 5.2s ease-in-out infinite}@keyframes shimmer{0%,65%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.message-label{position:relative;z-index:1;display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;color:var(--goldLight)}.message-card p{position:relative;z-index:1;font-family:'Cormorant Garamond',serif;font-size:clamp(25px,2.35vw,31px);line-height:1.28;color:var(--text);text-wrap:balance}
+.story{font-size:clamp(16px,1.35vw,18px);line-height:1.92;margin-bottom:24px;text-wrap:pretty}.highlight-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:24px}.highlight{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,225,145,.1);line-height:1.65;min-height:112px}
+body.light-theme .highlight{background:rgba(255,255,255,.55);border:1px solid rgba(10,126,98,.18)}.highlight-title{font-weight:700;margin-bottom:8px;color:var(--goldLight)}
+.advice{padding:22px;border-radius:22px;background:linear-gradient(135deg,rgba(255,220,120,.14),rgba(255,255,255,.04));border:1px solid rgba(255,220,120,.14);line-height:1.85}
+body.light-theme .advice{background:linear-gradient(135deg,rgba(180,122,18,.15),rgba(10,126,98,.08));border:1px solid rgba(180,122,18,.24)}.cta{margin-top:28px;padding:28px;border-radius:28px;background:linear-gradient(135deg,rgba(120,71,208,.2),rgba(255,220,120,.1));border:1px solid rgba(255,225,145,.14);text-align:center}
+body.light-theme .cta{background:linear-gradient(135deg,rgba(122,74,181,.13),rgba(10,126,98,.08),rgba(180,122,18,.10));border:1px solid rgba(122,74,181,.18)}.cta h3{font-family:'Cormorant Garamond',serif;font-size:38px;margin-bottom:12px;color:var(--goldLight)}.cta p{line-height:1.9;margin-bottom:18px;color:var(--muted)}
+.reading-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}.small-action{padding:12px 16px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(255,225,145,.14);color:var(--text);font-weight:700;font-size:13px;cursor:pointer;transition:.22s ease}.small-action:hover{transform:translateY(-1px);background:rgba(255,255,255,.09);box-shadow:0 10px 22px rgba(0,0,0,.16)}.small-action.gold-mini{background:linear-gradient(135deg,var(--gold),var(--goldLight));color:#210d18;border:none}.topbar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.social-panel{display:none;margin:-16px 0 28px auto;max-width:520px;padding:16px;border-radius:22px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid rgba(255,225,145,.14);box-shadow:0 14px 44px rgba(0,0,0,.22)}.social-panel.open{display:block;animation:fade .35s ease}.social-panel-title{font-family:'Cormorant Garamond',serif;color:var(--goldLight);font-size:25px;margin-bottom:10px}.social-links{display:flex;flex-wrap:wrap;gap:8px}.social-links a{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:999px;text-decoration:none;color:var(--text);background:rgba(255,255,255,.06);border:1px solid rgba(255,225,145,.14);font-size:13px;font-weight:700}.social-links a:hover{background:rgba(255,255,255,.1)}.status-note{margin-top:10px;color:var(--muted);font-size:13px;min-height:18px}.daily-result-wrap{display:block;margin-top:24px}.daily-result-wrap .cards{margin:0 auto 20px;justify-content:center}.daily-result-wrap .result{margin-top:0}.daily-result-wrap .highlight-grid{grid-template-columns:1fr}.spread-result-wrap{margin-top:18px}.spread-result-wrap .cards{margin-top:20px}.panel-header{margin-bottom:18px}.result{max-width:100%;overflow-wrap:break-word}.message-card p{max-width:100%}.actions-shell{margin-top:16px;padding:12px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid rgba(255,225,145,.08)}
+@media(max-width:760px){.daily-result-wrap .cards{margin:0 0 18px}.reading-actions{justify-content:center}.topbar{align-items:flex-start}.topbar-actions{align-self:flex-end}.social-panel{margin:0 0 24px}.panel{padding:24px}.result{padding:24px}.message-card p{font-size:27px}.story{font-size:16px;line-height:1.85}}
+footer{text-align:center;padding:80px 20px 20px;font-size:14px;color:var(--muted)}
+@media(max-width:1080px){.layout{grid-template-columns:1fr}.daily-result-wrap{max-width:760px;margin-left:auto;margin-right:auto}.spread-result-wrap{max-width:900px;margin-left:auto;margin-right:auto}}
+@media(max-width:980px){.about{grid-template-columns:1fr}.highlight-grid{grid-template-columns:1fr}.topbar{align-items:flex-start}.brand{font-size:30px}.daily-card{width:190px;height:295px}.hero{padding-top:22px}.hero-buttons{gap:10px}.hero-btn{width:min(330px,100%)}}
+@media(max-width:520px){.container{padding:24px 14px 60px}.about-card,.panel{padding:22px;border-radius:26px}.hero h1{font-size:54px}.theme-grid{grid-template-columns:1fr}.topbar{display:block}.topbar-actions{margin-top:14px}.brand{max-width:100%}.message-card{padding:20px}.result{padding:22px;border-radius:24px}}
+</style>
+</head>
+<body>
+<div class="glow one"></div><div class="glow two"></div>
+<div class="container">
+  <div class="topbar">
+    <div class="brand">Анна Гацко · Магия перемен</div>
+    <div class="topbar-actions">
+      <button class="small-action" type="button" onclick="toggleSocials()">Мои соцсети</button>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">☀️</button>
+    </div>
+  </div>
+
+  <div class="social-panel" id="socialPanel">
+    <div class="social-panel-title">Анна Гацко · Магия перемен</div>
+    <div class="social-links">
+      <a id="cfgTelegram" href="https://t.me/AnnaVariaMagic" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a id="cfgVk" href="https://vk.com/formuladushi24" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+      <a id="cfgMax" href="https://max.ru/u/f9LHodD0cOLNxfXcc7yt5x_uPip36wpgihBO6mFO3j6G88xNcF3IjJbJvgI" target="_blank" rel="noopener noreferrer">Макс</a>
+      <a id="cfgBooking" href="https://max.ru/u/f9LHodD0cOLNxfXcc7yt5x_uPip36wpgihBO6mFO3j6G88xNcF3IjJbJvgI" target="_blank" rel="noopener noreferrer">Записаться</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <h1>Таро Уэйта</h1>
+    <p>Не просто значения карт — а живой расклад, в котором каждая карта соединяется в цельную историю. Про отношения, внутренние состояния, деньги, переломные моменты и скрытые процессы.</p>
+    <div class="hero-buttons">
+      <button class="hero-btn gold-btn" onclick="scrollToBlock('dailyPanel')">✨ Карта дня</button>
+      <button class="hero-btn glass-btn" onclick="scrollToBlock('spreadPanel')">🔮 Рассмотреть ситуацию</button>
+      <button class="hero-btn glass-btn" onclick="scrollToBlock('bookingBlock')">💎 Личный разбор</button>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="about-card"><h3>Что делает этот сервис?</h3><p>Карты здесь работают как единая история: показывают скрытую динамику ситуации, эмоциональный фон, главный внутренний узел и направление, в которое всё движется.</p></div>
+    <div class="about-card"><h3>Как читать расклады?</h3><p>Одна карта — главное послание дня. Три карты — полноценный расклад, где важны не отдельные значения, а то, как карты взаимодействуют между собой.</p></div>
+  </section>
+
+  <section class="layout">
+    <div class="panel" id="dailyPanel">
+      <h2>Карта дня</h2>
+      <p class="panel-sub">Одна карта покажет, что сейчас особенно важно понять, заметить или не проигнорировать.</p>
+      <button class="main-btn" onclick="drawDaily()">Открыть карту</button>
+      <div class="actions-shell">
+        <div class="reading-actions">
+          <button class="small-action" onclick="resetDaily()">Сбросить карту</button>
+          <button class="small-action" onclick="copyReading('daily')">Скопировать</button>
+          <button class="small-action gold-mini" onclick="shareReading('daily')">Поделиться</button>
+        </div>
+        <div class="status-note" id="dailyStatus"></div>
+      </div>
+      <div id="daily"></div>
+    </div>
+
+    <div class="panel" id="spreadPanel">
+      <h2>Рассмотреть ситуацию</h2>
+      <p class="panel-sub">Три карты раскроют, что происходит в ситуации, где скрыт главный узел и к чему всё движется.</p>
+      <div class="theme-grid">
+        <button class="theme-btn active" data-theme="love">❤️ Любовь</button>
+        <button class="theme-btn" data-theme="money">💰 Финансы</button>
+        <button class="theme-btn" data-theme="state">🌙 Состояние</button>
+        <button class="theme-btn" data-theme="future">✨ Будущее</button>
+      </div>
+      <button class="main-btn" onclick="drawSpread()">Сделать расклад</button>
+      <div class="actions-shell">
+        <div class="reading-actions">
+          <button class="small-action" onclick="resetSpread()">Сбросить расклад</button>
+          <button class="small-action" onclick="copyReading('spread')">Скопировать</button>
+          <button class="small-action gold-mini" onclick="shareReading('spread')">Поделиться</button>
+        </div>
+        <div class="status-note" id="spreadStatus"></div>
+      </div>
+      <div id="spread"></div>
+    </div>
+  </section>
+
+  <section class="cta" id="bookingBlock">
+    <h3>Хочешь посмотреть глубже?</h3>
+    <p>Личный разбор помогает увидеть скрытые сценарии, точки напряжения и то, как изменить ход событий.</p>
+    <button type="button" class="hero-btn gold-btn" onclick="openBooking()">Записаться на личный разбор</button>
+  </section>
+
+  <footer>© Анна Гацко · Магия перемен</footer>
+</div>
+
+<script>
+/** Соцсети и запись. Пустая строка = ссылка ведёт к блоку #bookingBlock на странице. */
+const SITE_CONFIG = {
+  telegram: 'https://t.me/AnnaVariaMagic',
+  vk: 'https://vk.com/formuladushi24',
+  max: 'https://max.ru/u/f9LHodD0cOLNxfXcc7yt5x_uPip36wpgihBO6mFO3j6G88xNcF3IjJbJvgI',
+  booking: 'https://max.ru/u/f9LHodD0cOLNxfXcc7yt5x_uPip36wpgihBO6mFO3j6G88xNcF3IjJbJvgI'
+};
+
+function isValidHttpUrl(s) {
+  return typeof s === 'string' && /^https?:\/\//i.test(s.trim());
+}
+
+function applySiteConfig() {
+  const map = [
+    ['cfgTelegram', SITE_CONFIG.telegram],
+    ['cfgVk', SITE_CONFIG.vk],
+    ['cfgMax', SITE_CONFIG.max],
+    ['cfgBooking', SITE_CONFIG.booking]
+  ];
+  map.forEach(([id, url]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (isValidHttpUrl(url)) {
+      el.href = url.trim();
+      el.setAttribute('aria-disabled', 'false');
+    } else {
+      el.href = '#bookingBlock';
+      el.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        scrollToBlock('bookingBlock');
+      });
+    }
+  });
+}
+
+function openBooking() {
+  const u = SITE_CONFIG.booking;
+  if (isValidHttpUrl(u)) window.open(u.trim(), '_blank', 'noopener,noreferrer');
+  else scrollToBlock('bookingBlock');
+}
+
+/** Публичные папки на Яндекс.Диске (картинки подставляются через API download → временный href). */
+const YANDEX_PUBLIC_FOLDERS = {
+  dark: 'https://disk.yandex.ru/d/cZfQE7vuvKjf7Q',
+  light: 'https://disk.yandex.ru/d/bpnaDzxyU20BAw'
+};
+const LOCAL_IMAGE_FOLDERS = { dark: 'Cards-png-dark/', light: 'Cards-png-light/' };
+const yandexHrefCache = new Map();
+
+let currentTheme = 'love';
+let lastReadings = { daily: '', spread: '' };
+
+const deck = [
+  {name:'Шут', file:'00-TheFool.png'}, {name:'Маг', file:'01-TheMagician.png'}, {name:'Верховная Жрица', file:'02-TheHighPriestess.png'}, {name:'Императрица', file:'03-TheEmpress.png'}, {name:'Император', file:'04-TheEmperor.png'}, {name:'Иерофант', file:'05-TheHierophant.png'}, {name:'Влюблённые', file:'06-TheLovers.png'}, {name:'Колесница', file:'07-TheChariot.png'}, {name:'Сила', file:'08-Strength.png'}, {name:'Отшельник', file:'09-TheHermit.png'}, {name:'Колесо Фортуны', file:'10-WheelOfFortune.png'}, {name:'Справедливость', file:'11-Justice.png'}, {name:'Повешенный', file:'12-TheHangedMan.png'}, {name:'Смерть', file:'13-Death.png'}, {name:'Умеренность', file:'14-Temperance.png'}, {name:'Дьявол', file:'15-TheDevil.png'}, {name:'Башня', file:'16-TheTower.png'}, {name:'Звезда', file:'17-TheStar.png'}, {name:'Луна', file:'18-TheMoon.png'}, {name:'Солнце', file:'19-TheSun.png'}, {name:'Суд', file:'20-Judgement.png'}, {name:'Мир', file:'21-TheWorld.png'},
+  {name:'Туз Кубков', file:'Cups01.png'}, {name:'2 Кубков', file:'Cups02.png'}, {name:'3 Кубков', file:'Cups03.png'}, {name:'4 Кубков', file:'Cups04.png'}, {name:'5 Кубков', file:'Cups05.png'}, {name:'6 Кубков', file:'Cups06.png'}, {name:'7 Кубков', file:'Cups07.png'}, {name:'8 Кубков', file:'Cups08.png'}, {name:'9 Кубков', file:'Cups09.png'}, {name:'10 Кубков', file:'Cups10.png'}, {name:'Паж Кубков', file:'Cups11.png'}, {name:'Рыцарь Кубков', file:'Cups12.png'}, {name:'Королева Кубков', file:'Cups13.png'}, {name:'Король Кубков', file:'Cups14.png'},
+  {name:'Туз Пентаклей', file:'Pentacles01.png'}, {name:'2 Пентаклей', file:'Pentacles02.png'}, {name:'3 Пентаклей', file:'Pentacles03.png'}, {name:'4 Пентаклей', file:'Pentacles04.png'}, {name:'5 Пентаклей', file:'Pentacles05.png'}, {name:'6 Пентаклей', file:'Pentacles06.png'}, {name:'7 Пентаклей', file:'Pentacles07.png'}, {name:'8 Пентаклей', file:'Pentacles08.png'}, {name:'9 Пентаклей', file:'Pentacles09.png'}, {name:'10 Пентаклей', file:'Pentacles10.png'}, {name:'Паж Пентаклей', file:'Pentacles11.png'}, {name:'Рыцарь Пентаклей', file:'Pentacles12.png'}, {name:'Королева Пентаклей', file:'Pentacles13.png'}, {name:'Король Пентаклей', file:'Pentacles14.png'},
+  {name:'Туз Жезлов', file:'Wands01.png'}, {name:'2 Жезлов', file:'Wands02.png'}, {name:'3 Жезлов', file:'Wands03.png'}, {name:'4 Жезлов', file:'Wands04.png'}, {name:'5 Жезлов', file:'Wands05.png'}, {name:'6 Жезлов', file:'Wands06.png'}, {name:'7 Жезлов', file:'Wands07.png'}, {name:'8 Жезлов', file:'Wands08.png'}, {name:'9 Жезлов', file:'Wands09.png'}, {name:'10 Жезлов', file:'Wands10.png'}, {name:'Паж Жезлов', file:'Wands11.png'}, {name:'Рыцарь Жезлов', file:'Wands12.png'}, {name:'Королева Жезлов', file:'Wands13.png'}, {name:'Король Жезлов', file:'Wands14.png'},
+  {name:'Туз Мечей', file:'Swords01.png'}, {name:'2 Мечей', file:'Swords02.png'}, {name:'3 Мечей', file:'Swords03.png'}, {name:'4 Мечей', file:'Swords04.png'}, {name:'5 Мечей', file:'Swords05.png'}, {name:'6 Мечей', file:'Swords06.png'}, {name:'7 Мечей', file:'Swords07.png'}, {name:'8 Мечей', file:'Swords08.png'}, {name:'9 Мечей', file:'Swords09.png'}, {name:'10 Мечей', file:'Swords10.png'}, {name:'Паж Мечей', file:'Swords11.png'}, {name:'Рыцарь Мечей', file:'Swords12.png'}, {name:'Королева Мечей', file:'Swords13.png'}, {name:'Король Мечей', file:'Swords14.png'}
+];
+
+const cardVoice = {
+  '5 Пентаклей': {message:'Сегодня может особенно остро ощущаться нехватка — денег, тепла, поддержки или уверенности.', story:'5 Пентаклей — карта состояния, когда человек слишком долго держится на внутреннем ресурсе и начинает чувствовать себя один на один с проблемами. Это не всегда про реальную бедность или катастрофу. Часто карта показывает момент, когда внутри холодно, тревожно и кажется, что помощи нет. Но важный смысл карты в том, что выход рядом — просто из состояния выживания его трудно заметить.', love:'В любви может чувствоваться дистанция, нехватка внимания или ощущение, что тебя эмоционально недодают.', money:'В деньгах не принимай решений из страха. Сейчас тревога может быть сильнее реального положения.', state:'Тело и психика просят не героизма, а восстановления.', advice:'Не делай вид, что тебе не нужна поддержка. Сегодня важно не закрываться, а увидеть, где помощь уже рядом.'},
+  'Рыцарь Кубков': {message:'Сегодня день эмоций, знаков, симпатии и тонких душевных движений.', story:'Рыцарь Кубков приносит настроение романтики, вдохновения и красивого внутреннего импульса. По этой карте может появиться сообщение, приглашение, флирт, мягкий разговор или желание самой сделать шаг навстречу. Но Рыцарь Кубков не всегда про окончательное решение — он скорее про чувство, которое начинает двигаться. Важно не перепутать красивое проявление с уже готовой стабильностью.', love:'В любви возможен флирт, проявление чувств, сообщение или эмоциональное сближение.', money:'В делах день хорош для творчества, общения, презентаций и мягких переговоров.', state:'Тебе важно почувствовать жизнь сердцем, а не только всё контролировать головой.', advice:'Откройся чувствам, но не строй весь сценарий будущего только на красивом настроении.'},
+  'Туз Пентаклей': {message:'Сегодня может появиться реальный шанс, который способен стать опорой.', story:'Туз Пентаклей — это не абстрактная удача, а конкретная возможность: предложение, идея, покупка, договорённость, новый контакт, шаг в сторону стабильности. Карта показывает, что жизнь даёт тебе зерно будущего результата. Но его нужно не просто заметить, а посадить в реальность: оформить, закрепить, довести до действия.', love:'В любви карта говорит о потенциале серьёзности, надёжности и спокойного сближения.', money:'В деньгах возможен шанс на рост, новый источник дохода или практичное решение.', state:'Сегодня хочется больше устойчивости, понятности и нормальной опоры.', advice:'Не обесценивай маленькую возможность — именно из неё может вырасти большой результат.'},
+  'Башня': {message:'Сегодня может вскрыться то, что давно держалось на напряжении.', story:'Башня приходит не для того, чтобы просто разрушить. Она показывает место, где иллюзия стабильности уже трещит. Это может быть резкий разговор, неожиданная правда, внутреннее прозрение или событие, после которого невозможно делать вид, что всё по-прежнему. Карта жёсткая, но честная: она убирает то, что больше не выдерживает реальности.', love:'В любви может вскрыться конфликт, накопленная обида или правда, которую долго обходили.', money:'В делах важно не держаться за схему, которая очевидно перестала работать.', state:'Эмоции могут быть сильными, но они показывают, где ты слишком долго терпела.', advice:'Не удерживай то, что уже рушится. Лучше увидеть правду сейчас, чем продолжать жить внутри трещины.'},
+  'Луна': {message:'Сегодня важно отличить интуицию от тревоги.', story:'Луна усиливает чувствительность, предчувствия, сны, подозрения и внутренние страхи. По этой карте ты можешь чувствовать больше, чем тебе говорят, но одновременно легко начать додумывать и накручивать себя. Здесь не всё лежит на поверхности. Карта советует не торопиться с выводами и наблюдать за знаками, фактами и реакциями тела.', love:'В любви может быть недосказанность, сомнения или ощущение, что человек что-то скрывает.', money:'В деньгах не принимай решений на эмоциях и проверь скрытые условия.', state:'Психика сегодня особенно чувствительна к напряжению и неопределённости.', advice:'Не верь каждой тревожной мысли. Сначала отдели реальный знак от страха.'},
+  '10 Кубков': {message:'Сегодня карта выводит на тему близости, дома, семьи и эмоционального тепла.', story:'10 Кубков показывает состояние, когда важны не доказательства, не борьба и не драматичные качели, а ощущение внутреннего мира рядом с людьми. Это карта простого человеческого счастья: разговора, примирения, поддержки, семейности, ощущения «я не одна». Она напоминает, что настоящая близость не должна всё время ранить.', love:'В любви хороший день для сближения, искренности и тёплого разговора.', money:'В делах важно помнить, ради чего ты всё строишь, а не только гнаться за результатом.', state:'Душа нуждается в гармонии, спокойствии и эмоциональной безопасности.', advice:'Не ищи сложность там, где жизнь пытается дать тебе тепло и опору.'},
+  'Повешенный': {message:'Сегодня ситуация может ощущаться подвешенной, но пауза не случайна.', story:'Повешенный показывает момент, когда старый способ действия перестаёт давать результат. Можно раздражаться, ждать ускорения, пытаться продавить ситуацию, но карта говорит: сейчас важнее посмотреть на всё под другим углом. Это не провал, а остановка перед сменой взгляда.', love:'В любви не торопи человека или ситуацию — сейчас многое требует переосмысления.', money:'В деньгах возможна задержка, пауза или необходимость пересмотреть стратегию.', state:'Ты устала ждать ясности, но именно пауза помогает увидеть главное.', advice:'Не беги в старое решение. Посмотри на ситуацию иначе — там и появится выход.'},
+  'Сила': {message:'Сегодня карта показывает внутреннюю выдержку, но не просит ломать себя.', story:'Сила — это не про терпеть до последнего. Это про зрелое управление собой, своими реакциями и желаниями. Карта говорит, что у тебя есть ресурс справиться, но важно не путать силу с привычкой всё тащить одной. Настоящая сила сегодня — действовать спокойно, без истерики, давления и саморазрушения.', love:'В любви не пытайся тащить отношения только на своём терпении.', money:'В делах ты можешь справиться, но не ценой полного истощения.', state:'Тело просит бережности, даже если внешне ты держишься уверенно.', advice:'Сила — это не всегда выдерживать. Иногда сила — перестать себя ломать.'}
+};
+
+const themeData = {
+  love: {label:'в любви', anchors:['Эмоциональная динамика', 'Скрытый узел', 'Куда ведёт связь']},
+  money: {label:'в финансах и работе', anchors:['Финансовый фон', 'Главный затык', 'Куда движется ситуация']},
+  state: {label:'во внутреннем состоянии', anchors:['Что происходит внутри', 'Что истощает', 'Что восстанавливает']},
+  future: {label:'в ближайшем развитии событий', anchors:['Текущий фон', 'Поворотный момент', 'Вероятное развитие']}
+};
+
+const spreadTemplates = {
+  love: [
+    {cards:['Башня','Дьявол','10 Кубков'], energy:'Сильное эмоциональное притяжение', hidden:'Страх потерять друг друга сильнее спокойствия', result:'Возможность перейти в более честные отношения', story:'В любви здесь непростая, но очень живая связка. Отношения уже могли проходить через кризис или сильное напряжение, после которого доверие стало шатким. При этом между вами остаётся мощное притяжение: не просто симпатия, а связь, которую трудно отпустить даже после боли. Карты показывают, что проблема не в отсутствии чувств, а в том, что чувства смешаны со страхом, контролем и эмоциональными качелями. Но расклад не выглядит как окончательная точка. Скорее это момент, когда связь либо очищается через честность, либо продолжает разрушать обоих.', advice:'Сейчас важно не спасать отношения любой ценой. Посмотри, где между вами любовь, а где страх потерять друг друга.'},
+    {cards:['5 Кубков','Колесо Фортуны','Рыцарь Жезлов'], energy:'Выход из эмоционального осадка', hidden:'Прошлое всё ещё влияет на ожидания', result:'Резкое движение и новый импульс', story:'В любви здесь ощущается история, где ты всё ещё эмоционально держишься за то, что пошло не так. Может быть осадок, сожаление или чувство, что ситуация могла сложиться иначе. Но Колесо Фортуны рядом показывает: история уже начинает разворачиваться. В неё входит новый импульс — разговор, проявление человека, неожиданная встреча или резкая смена динамики. Это не расклад про застывшую точку. Это переход из переживания в движение.', advice:'Не принимай прошлое за окончательный ответ. Здесь ещё есть движение, но оно придёт через действие, а не через ожидание.'}
+  ],
+  money: [
+    {cards:['Повешенный','Сила','5 Пентаклей'], energy:'Ощущение зависания и внутреннего напряжения', hidden:'Ты слишком долго тянешь ситуацию через силу', result:'Риск финансового и эмоционального выгорания', story:'В финансах и работе карты показывают не провал, а затяжное напряжение. Похоже, ты пытаешься удерживать ситуацию за счёт терпения, самоконтроля и внутренней силы, но отдача пока не соответствует вложенным усилиям. Повешенный создаёт ощущение паузы, Сила показывает, что ты всё ещё держишься, а 5 Пентаклей выводит на страх нехватки. Это не значит, что выхода нет. Это значит, что старый способ вывозить всё через напряжение больше не работает.', advice:'Не выжимай из себя последние силы. Сейчас важнее перестроить подход к деньгам и нагрузке, чем просто терпеть дальше.'}
+  ],
+  state: [
+    {cards:['Луна','Отшельник','Звезда'], energy:'Чувствительность и внутренняя усталость', hidden:'Нужна тишина, а не новые раздражители', result:'Постепенное восстановление веры в себя', story:'Во внутреннем состоянии расклад показывает период, когда психика просит тишины. Луна усиливает тревожность и тонкое восприятие, Отшельник показывает потребность отойти от лишнего шума, а Звезда даёт мягкое восстановление. Это не карта слабости. Это момент, когда тебе важно перестать насиловать себя активностью и дать внутреннему свету вернуться постепенно.', advice:'Не требуй от себя мгновенной ясности. Сначала восстанови тишину внутри, и ответы начнут проявляться сами.'}
+  ],
+  future: [
+    {cards:['Влюблённые','Колесница','Суд'], energy:'Выбор, который уже назрел', hidden:'Страх ошибиться удерживает на месте', result:'Сильный переход на новый этап', story:'В ближайшем развитии событий карты показывают точку выбора, которую уже невозможно долго откладывать. Влюблённые дают внутреннюю развилку, Колесница требует движения, а Суд показывает, что решение повлияет на новый этап жизни. Здесь нет ощущения случайности. Ситуация как будто подталкивает тебя выйти из промежуточного состояния и признать, куда ты на самом деле хочешь идти.', advice:'Не зависай между вариантами. Решение уже созрело — теперь важен не идеальный момент, а честное движение вперёд.'}
+  ]
+};
+
+function isLight(){ return document.body.classList.contains('light-theme'); }
+function currentYandexPublicKey(){ return isLight() ? YANDEX_PUBLIC_FOLDERS.light : YANDEX_PUBLIC_FOLDERS.dark; }
+function localCardImg(card){ return (isLight() ? LOCAL_IMAGE_FOLDERS.light : LOCAL_IMAGE_FOLDERS.dark) + card.file; }
+function yandexCacheKey(publicKeyUrl, fileName){
+  const variant = publicKeyUrl === YANDEX_PUBLIC_FOLDERS.light ? 'light' : 'dark';
+  return variant + '/' + fileName;
+}
+async function fetchYandexDownloadHref(publicKeyUrl, fileName){
+  if (!fileName || !publicKeyUrl) return null;
+  const ck = yandexCacheKey(publicKeyUrl, fileName);
+  if (yandexHrefCache.has(ck)) return yandexHrefCache.get(ck);
+  const api = 'https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=' + encodeURIComponent(publicKeyUrl) + '&path=' + encodeURIComponent('/' + fileName);
+  let r;
+  try {
+    r = await fetch(api, { method: 'GET', credentials: 'omit', cache: 'no-store' });
+  } catch (e) {
+    return null;
+  }
+  if (!r.ok) return null;
+  let j;
+  try {
+    j = await r.json();
+  } catch (e) {
+    return null;
+  }
+  const href = j && typeof j.href === 'string' ? j.href : null;
+  if (href) yandexHrefCache.set(ck, href);
+  return href;
+}
+async function refreshTarotImg(img){
+  const c = findCard(img.alt);
+  if (!c.file) return;
+  yandexHrefCache.delete(yandexCacheKey(currentYandexPublicKey(), c.file));
+  try {
+    const href = await fetchYandexDownloadHref(currentYandexPublicKey(), c.file);
+    if (href) { applyYandexSrc(img, href); return; }
+  } catch (e) {}
+  img.referrerPolicy = 'no-referrer';
+  img.src = localCardImg(c);
+}
+window.refreshTarotImg = refreshTarotImg;
+function applyYandexSrc(img, href){
+  if (!href) return;
+  img.referrerPolicy = 'no-referrer';
+  img.src = href;
+}
+async function hydrateTarotImages(root){
+  const imgs = root.querySelectorAll ? root.querySelectorAll('img.tarot-card-img[data-tarot-file]') : [];
+  const pk = currentYandexPublicKey();
+  await Promise.all(Array.from(imgs).map(async (img) => {
+    const file = img.dataset.tarotFile;
+    if (!file) return;
+    const card = findCard(img.alt);
+    if (!img.src || img.src.startsWith('data:')) img.src = localCardImg(card);
+    try {
+      const href = await fetchYandexDownloadHref(pk, file);
+      if (href) applyYandexSrc(img, href);
+    } catch (e) {}
+  }));
+}
+function randomFrom(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function drawUnique(n){ const pool=[...deck]; const out=[]; while(out.length<n && pool.length){ out.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); } return out; }
+function findCard(name){ return deck.find(c => c.name === name) || {name, file:''}; }
+function getSuit(card){
+  if(card.name.includes('Куб')) return 'cups';
+  if(card.name.includes('Пентак')) return 'pentacles';
+  if(card.name.includes('Жезл')) return 'wands';
+  if(card.name.includes('Меч')) return 'swords';
+  return 'major';
+}
+
+function getRank(card){
+  const n = card.name;
+  if(n.includes('Туз')) return 'ace';
+  if(n.includes('Паж')) return 'page';
+  if(n.includes('Рыцарь')) return 'knight';
+  if(n.includes('Королева')) return 'queen';
+  if(n.includes('Король')) return 'king';
+  const m = n.match(/[0-9]+/);
+  return m ? m[0] : 'major';
+}
+
+const majorMeanings = {
+  'Шут':['новый этап','шаг без полной уверенности','свобода от старого сценария'],
+  'Маг':['личная сила','инициатива','умение влиять на ситуацию'],
+  'Верховная Жрица':['скрытые знания','интуиция','то, что пока не сказано прямо'],
+  'Императрица':['рост','плодородие','женская сила и ресурс'],
+  'Император':['контроль','структура','границы и ответственность'],
+  'Иерофант':['традиции','правила','духовный или официальный смысл'],
+  'Влюблённые':['выбор','союз','честность сердца'],
+  'Колесница':['движение','воля','выход из застоя через действие'],
+  'Сила':['выдержка','мягкая сила','контроль реакции без саморазрушения'],
+  'Отшельник':['пауза','уединение','поиск внутреннего ответа'],
+  'Колесо Фортуны':['поворот','смена цикла','неожиданное развитие'],
+  'Справедливость':['баланс','факты','ответственность за решение'],
+  'Повешенный':['зависание','переоценка','необходимость сменить взгляд'],
+  'Смерть':['завершение','сильная перемена','выход из старой роли'],
+  'Умеренность':['выравнивание','исцеление','мягкое восстановление'],
+  'Дьявол':['привязка','искушение','зависимая динамика'],
+  'Башня':['кризис','резкое вскрытие правды','разрушение иллюзии'],
+  'Звезда':['надежда','восстановление','возвращение веры'],
+  'Луна':['неясность','страхи','скрытые мотивы'],
+  'Солнце':['ясность','радость','открытое проявление'],
+  'Суд':['перерождение','важное решение','возврат к большой теме'],
+  'Мир':['завершение цикла','целостность','выход на новый уровень']
+};
+
+const suitMeanings = {
+  cups:{base:'чувства, привязанность, эмоциональный отклик', love:'эмоции и близость', money:'отношение к делу через вдохновение', state:'чувствительность и душевную наполненность', future:'эмоциональное развитие ситуации'},
+  pentacles:{base:'деньги, тело, стабильность и реальные действия', love:'надёжность и бытовую опору', money:'материальную устойчивость и практический результат', state:'потребность в безопасности и ресурсе', future:'практическое закрепление результата'},
+  wands:{base:'желание, действие, импульс и страсть', love:'притяжение и активное проявление', money:'движение, инициативу и продвижение', state:'энергию, раздражение или внутренний огонь', future:'быстрое развитие и новый импульс'},
+  swords:{base:'мысли, слова, решения и внутреннее напряжение', love:'разговоры, дистанцию или ментальный конфликт', money:'стратегию, документы и трезвый расчёт', state:'перегруз ума и необходимость ясности', future:'решение через правду и ясность'},
+  major:{base:'важный архетипический урок', love:'ключевой поворот в отношениях', money:'значимое решение в материальной сфере', state:'глубокий внутренний процесс', future:'судьбоносный поворот'}
+};
+
+const rankMeanings = {
+  ace:'новый шанс или зарождение процесса',
+  '2':'выбор, колебание или необходимость баланса',
+  '3':'рост, взаимодействие и первые результаты',
+  '4':'стабилизацию, но иногда зажатость',
+  '5':'напряжение, кризисную точку или чувство нехватки',
+  '6':'обмен, восстановление или возвращение к важному опыту',
+  '7':'проверку, ожидание или иллюзии',
+  '8':'движение, работу или необходимость выйти из застоя',
+  '9':'личный итог, одиночное состояние или накопленный опыт',
+  '10':'завершение цикла и переход к следующему этапу',
+  page:'новость, первый шаг или незрелое проявление',
+  knight:'движение, импульс и активное развитие',
+  queen:'зрелое внутреннее состояние и женскую силу масти',
+  king:'контроль, зрелость и управление энергией масти',
+  major:'сильную архетипическую тему'
+};
+
+function cardCore(card, theme='state'){
+  const suit = getSuit(card);
+  const rank = getRank(card);
+  const major = majorMeanings[card.name];
+  if(major){
+    return { key: major[0], shadow: major[1], movement: major[2], themeLine: suitMeanings.major[theme] || suitMeanings.major.base };
+  }
+  const s = suitMeanings[suit] || suitMeanings.major;
+  return { key: s[theme] || s.base, shadow: rankMeanings[rank] || 'важный внутренний сдвиг', movement: card.name + ' раскрывает тему: ' + s.base, themeLine: s[theme] || s.base };
+}
+
+function voiceFor(card){
+  if(cardVoice[card.name]) return cardVoice[card.name];
+  const core = cardCore(card,'state');
+  const loveCore = cardCore(card,'love');
+  const moneyCore = cardCore(card,'money');
+  return {
+    message:'Сегодня день выводит тебя к теме ' + core.key + ' — не случайно, а как к главному знаку, который важно не пропустить.',
+    story:'Эта карта показывает состояние, в котором внешние события становятся зеркалом внутреннего процесса. Что-то может проявиться через разговор, настроение, задержку, встречу или внезапное понимание. Суть дня в том, чтобы не реагировать автоматически, а увидеть, где жизнь подсказывает тебе более зрелый и точный шаг. Здесь нет необходимости всё ускорять: карта просит внимательности, честности с собой и спокойного выбора.',
+    love:'В любви сегодня важна тема ' + loveCore.themeLine + ': смотри не только на слова, но и на реальное проявление человека.',
+    money:'В деньгах и делах проявляется тема ' + moneyCore.themeLine + ': день просит практичности и более трезвого взгляда.',
+    state:'Во внутреннем состоянии поднимается тема ' + core.key + ': прислушайся, где тебе уже тесно в старой реакции.',
+    advice:'Не торопись делать вывод. Дай ситуации проявиться и выбери тот шаг, который укрепляет тебя, а не возвращает в старый сценарий.'
+  };
+}
+function renderCard(card, extraClass=''){
+  const err = "if(!this.dataset.ydRetry){this.dataset.ydRetry='1';void refreshTarotImg(this);}else{this.style.display='none';this.nextElementSibling.style.display='flex';}";
+  const initialSrc = localCardImg(card);
+  return `<div class="card flipped ${extraClass}"><div class="card-inner"><div class="card-front">✦</div><div class="card-back"><img class="tarot-card-img" src="${initialSrc}" data-tarot-file="${card.file}" alt="${card.name}" referrerpolicy="no-referrer" onerror="${err}"><div class="fallback" style="display:none">${card.name}<small>Изображение не найдено.<br>Проверьте файл: ${card.file}</small></div></div></div></div>`;
+}
+function syncVisibleImages(){
+  void (async () => {
+    const imgs = document.querySelectorAll('.card-back img.tarot-card-img[data-tarot-file]');
+    const pk = currentYandexPublicKey();
+    await Promise.all(Array.from(imgs).map(async (img) => {
+      const c = findCard(img.alt);
+      if (!c.file) return;
+      img.removeAttribute('data-yd-retry');
+      img.src = localCardImg(c);
+      try {
+        const href = await fetchYandexDownloadHref(pk, c.file);
+        if (href) applyYandexSrc(img, href);
+      } catch (e) {}
+    }));
+  })();
+}
+function scrollToBlock(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth', block:'start'}); }
+function toggleSocials(){ document.getElementById('socialPanel')?.classList.toggle('open'); }
+function stripHtml(html){
+  const tmp=document.createElement('div');
+  tmp.innerHTML=html;
+  return tmp.innerText.replace(/\n{3,}/g,'\n\n').trim();
+}
+function setStatus(type,msg){ const el=document.getElementById(type+'Status'); if(el){ el.textContent=msg; setTimeout(()=>{ el.textContent=''; },2200); } }
+async function copyReading(type){ const text=lastReadings[type] || stripHtml(document.getElementById(type)?.innerHTML || ''); if(!text){ setStatus(type,'Сначала откройте расклад.'); return; } try{ await navigator.clipboard.writeText(text); setStatus(type,'Текст скопирован.'); }catch(e){ setStatus(type,'Не удалось скопировать автоматически.'); } }
+async function shareReading(type){ const text=lastReadings[type] || stripHtml(document.getElementById(type)?.innerHTML || ''); if(!text){ setStatus(type,'Сначала откройте расклад.'); return; } if(navigator.share){ try{ await navigator.share({title:'Мой расклад Таро', text}); setStatus(type,'Расклад отправлен.'); }catch(e){} } else { try{ await navigator.clipboard.writeText(text); setStatus(type,'Ссылка недоступна, текст скопирован.'); }catch(e){ setStatus(type,'Не удалось поделиться автоматически.'); } } }
+function resetDaily(){ document.getElementById('daily').innerHTML=''; lastReadings.daily=''; setStatus('daily','Карта сброшена. Можно открыть новую.'); }
+function resetSpread(){ document.getElementById('spread').innerHTML=''; lastReadings.spread=''; setStatus('spread','Расклад сброшен. Можно сделать новый.'); }
+
+function runSelfTests(){
+  console.assert(stripHtml('<p>a</p><br><br><br><p>b</p>').includes('a'), 'stripHtml keeps text content');
+  console.assert(!/\n{3,}/.test(stripHtml('a\n\n\n\nb')), 'stripHtml collapses 3+ newlines');
+  console.assert(drawUnique(3).length === 3, 'drawUnique returns requested cards');
+  console.assert(new Set(drawUnique(3).map(c=>c.name)).size === 3, 'drawUnique has no duplicates');
+  console.assert(Boolean(findCard('Башня').file), 'findCard finds known card');
+}
+
+document.getElementById('themeToggle').addEventListener('click',()=>{ document.body.classList.toggle('light-theme'); syncVisibleImages(); });
+document.querySelectorAll('.theme-btn').forEach(btn=>btn.addEventListener('click',()=>{ document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); currentTheme=btn.dataset.theme; }));
+applySiteConfig();
+
+function drawDaily(){
+  const box=document.getElementById('daily');
+  box.innerHTML='<div class="loading">Сделайте вдох...<br>Карта выбирается из колоды...</div>';
+  setTimeout(()=>{
+    const preferred = deck.filter(c => cardVoice[c.name]);
+    const card=randomFrom(preferred.length ? preferred : deck);
+    const v=voiceFor(card);
+    const dailyHtml = `<div class="daily-result-wrap"><div class="cards">${renderCard(card,'daily-card')}</div><div class="result"><div class="message-card"><span class="message-label">${card.name} · главное послание дня</span><p>${v.message}</p></div><div class="story">${v.story}</div><div class="highlight-grid"><div class="highlight"><div class="highlight-title">❤️ Любовь</div>${v.love || 'Смотри не на обещания, а на то, как человек проявляется в реальности.'}</div><div class="highlight"><div class="highlight-title">💰 Деньги / дела</div>${v.money || 'Не торопись с решениями: сегодня важнее увидеть практический смысл ситуации.'}</div><div class="highlight"><div class="highlight-title">🌙 Состояние</div>${v.state || 'Обрати внимание, где тело и психика уже подсказывают тебе правду.'}</div></div><div class="advice"><strong>Совет карты:</strong><br><br>${v.advice}</div></div></div>`;
+    box.innerHTML=dailyHtml;
+    void hydrateTarotImages(box);
+    box.scrollIntoView({behavior:'smooth', block:'nearest'});
+    lastReadings.daily = `${card.name}\n\n${v.message}\n\n${v.story}\n\nЛюбовь: ${v.love || ''}\nДеньги / дела: ${v.money || ''}\nСостояние: ${v.state || ''}\n\nСовет карты: ${v.advice}`;
+  },850);
+}
+
+function buildNarrative(cards, theme){
+  const c1 = cardCore(cards[0], theme);
+  const c2 = cardCore(cards[1], theme);
+  const c3 = cardCore(cards[2], theme);
+  const majorCount = cards.filter(c => getSuit(c) === 'major').length;
+  const hasCups = cards.some(c => getSuit(c) === 'cups');
+  const hasPents = cards.some(c => getSuit(c) === 'pentacles');
+  const hasWands = cards.some(c => getSuit(c) === 'wands');
+  const hasSwords = cards.some(c => getSuit(c) === 'swords');
+
+  const openingByTheme = {
+    love: [
+      'В этой любовной истории чувствуется живое напряжение: здесь есть и притяжение, и ожидание, и желание понять, куда всё на самом деле движется.',
+      'В отношениях сейчас не всё лежит на поверхности. Между вами может быть больше чувств, чем сказано вслух, но вместе с этим есть и то, что мешает спокойно сблизиться.',
+      'Эта ситуация в любви выглядит как момент, когда сердце уже всё чувствует, но разум всё ещё пытается понять, можно ли доверять происходящему.'
+    ],
+    money: [
+      'В финансовой теме сейчас важно не метаться, а увидеть настоящую картину: где ресурс уже есть, а где ты продолжаешь тратить силы по старой привычке.',
+      'В деньгах и работе эта история показывает период, когда многое зависит не от одного резкого шага, а от способности спокойно собрать опору и перестать действовать из тревоги.',
+      'Сейчас денежная ситуация просит трезвости. Здесь есть возможность сдвига, но она раскрывается через порядок, ясность и более зрелое отношение к ресурсу.'
+    ],
+    state: [
+      'Внутри сейчас может быть больше напряжения, чем ты показываешь внешне. Это состояние не случайно: оно выводит тебя к тому, что давно просит внимания.',
+      'Твоё состояние сейчас похоже на момент внутренней настройки, когда старые реакции уже утомляют, а новый способ опоры только начинает проявляться.',
+      'Здесь чувствуется усталость от внутреннего шума и желание наконец понять, что именно забирает силы и куда возвращать внимание.'
+    ],
+    future: [
+      'Ближайшее развитие событий выглядит как переходный этап: ситуация ещё не застыла, и многое может начать двигаться иначе, чем ты ожидала.',
+      'В будущем здесь виден не резкий обрыв, а постепенное раскрытие событий, где один шаг потянет за собой следующий.',
+      'Эта линия показывает, что впереди есть движение. Но оно потребует не ожидания чуда, а более честного выбора и готовности выйти из старого сценария.'
+    ]
+  };
+
+  const texture = [];
+  if(majorCount >= 2) texture.push('Это не бытовая мелочь, а значимый поворот, который может изменить восприятие всей ситуации.');
+  if(hasCups) texture.push('Чувства здесь играют большую роль: даже если внешне всё выглядит спокойно, внутри многое переживается глубже.');
+  if(hasPents) texture.push('При этом расклад возвращает к реальности: важны поступки, устойчивость, деньги, тело и конкретные действия.');
+  if(hasWands) texture.push('Есть импульс к движению — ситуация не должна оставаться в зависании, ей нужен живой шаг.');
+  if(hasSwords) texture.push('Но без ясного разговора или трезвого решения можно снова уйти в сомнения и внутренний спор.');
+
+  const themeMiddle = {
+    love: 'Сейчас важно увидеть, держится ли связь на настоящей близости или на привычке ждать, терпеть и додумывать за другого человека. Там, где есть чувство, оно должно проявляться не только словами, но и поступками. Там, где есть боль, её нельзя бесконечно прикрывать надеждой.',
+    money: 'Деньги здесь завязаны на ощущение опоры. Если ты продолжаешь действовать из страха, силы будут уходить быстрее, чем приходит результат. Но если собрать картину спокойно, станет видно, где можно укрепиться и какой шаг действительно имеет смысл.',
+    state: 'Это состояние нельзя просто отмахнуть как усталость. Оно показывает, где ты слишком долго держалась, сдерживала себя или пыталась быть сильной без настоящего восстановления. Сейчас важно не давить на себя, а услышать, что именно внутри просит перемен.',
+    future: 'События будут раскрываться не хаотично, а через внутреннюю готовность увидеть правду и сделать следующий шаг. Там, где ты перестанешь цепляться за старую реакцию, появится больше пространства для нового поворота.'
+  };
+
+  const movement = {
+    love: 'По ощущениям, ситуация может перейти в более честный формат, если перестать играть в молчание и начать смотреть на реальное поведение. Если же всё снова останется на уровне ожиданий, напряжение будет возвращаться.',
+    money: 'Дальше многое зависит от того, перестанешь ли ты латать ситуацию на силе и начнёшь ли выстраивать более устойчивую стратегию. Здесь важен не рывок, а точное действие.',
+    state: 'Дальше начнёт становиться легче, если ты не будешь требовать от себя прежней скорости. Восстановление здесь приходит через честность, тишину и возвращение к своему настоящему состоянию.',
+    future: 'Дальше ситуация может начать двигаться быстрее, чем кажется сейчас. Но направление будет зависеть от того, выберешь ли ты осознанный шаг или снова пойдёшь по привычному кругу.'
+  };
+
+  const adviceByTheme = {
+    love: [
+      'Не пытайся удержать всё только силой чувств. Смотри на поступки, честность и готовность человека быть в контакте по-настоящему.',
+      'Сейчас тебе важно не додумывать и не спасать связь одной своей включённостью. Пусть ситуация покажет, есть ли движение с обеих сторон.',
+      'Не соглашайся на эмоциональные качели как на норму. Там, где есть любовь, должно становиться яснее, а не больнее.'
+    ],
+    money: [
+      'Не принимай решение из страха нехватки. Сначала собери факты, убери лишнюю нагрузку и посмотри, где есть реальная точка роста.',
+      'Сейчас важнее не ускоряться, а перестроить подход. Деньги любят ясность, порядок и действие без паники.',
+      'Не тащи всё на себе. Там, где ресурс уходит без результата, нужно менять не себя, а схему.'
+    ],
+    state: [
+      'Не требуй от себя быть сильной без паузы. Твоё состояние уже говорит, где нужно восстановление, а не новый рывок.',
+      'Сейчас важно не заглушать внутренний сигнал. Дай себе честно увидеть, что устало, что болит и что просит бережности.',
+      'Верни внимание к себе. Не к ожиданиям других людей, не к роли сильной женщины, а к тому, что тебе действительно нужно сейчас.'
+    ],
+    future: [
+      'Не держись за старый сценарий только потому, что он знаком. Ситуация будет разворачиваться через новый выбор.',
+      'Будущее здесь открыто, но оно не любит пассивного ожидания. Тебе важно сделать шаг, который соответствует новой версии тебя.',
+      'Не бойся поворота. Карты показывают движение, и лучше войти в него осознанно, чем ждать, пока обстоятельства подтолкнут сильнее.'
+    ]
+  };
+
+  const opener = randomFrom(openingByTheme[theme] || openingByTheme.state);
+  const extra = texture.slice(0,3).join(' ');
+  const story = opener + ' ' + themeMiddle[theme] + ' ' + extra + ' ' + movement[theme];
+
+  const energy = theme === 'love'
+    ? 'Главная мысль: связь требует честности, а не додумывания и эмоционального напряжения.'
+    : theme === 'money'
+    ? 'Главная мысль: деньги сейчас требуют ясной опоры, а не решений из тревоги.'
+    : theme === 'state'
+    ? 'Главная мысль: твоё состояние просит бережного внимания, а не очередного усилия.'
+    : 'Главная мысль: ситуация движется к повороту, но важно не идти старым сценарием.';
+
+  const hidden = theme === 'love'
+    ? 'Скрытый узел: страх потерять контакт может мешать увидеть реальное качество связи.'
+    : theme === 'money'
+    ? 'Скрытый узел: часть ресурса уходит на напряжение, а не на результат.'
+    : theme === 'state'
+    ? 'Скрытый узел: ты можешь слишком долго не признавать собственную усталость.'
+    : 'Скрытый узел: прежняя реакция уже не работает, но новая ещё требует смелости.';
+
+  const result = theme === 'love'
+    ? 'К чему ведёт: к прояснению, где есть настоящая близость, а где только привычная привязка.'
+    : theme === 'money'
+    ? 'К чему ведёт: к необходимости укрепить основу и действовать спокойнее, но точнее.'
+    : theme === 'state'
+    ? 'К чему ведёт: к восстановлению контакта с собой и постепенному возвращению внутренней ясности.'
+    : 'К чему ведёт: к новому этапу, если ты перестанешь выбирать по старой инерции.';
+
+  return { energy, hidden, result, story, advice: randomFrom(adviceByTheme[theme] || adviceByTheme.state) };
+}
+
+function drawSpread(){
+  const box=document.getElementById('spread');
+  box.innerHTML='<div class="loading">Сконцентрируйтесь на вопросе...<br>Три карты выбираются из колоды...</div>';
+  setTimeout(()=>{
+    const cards = drawUnique(3);
+    const s = buildNarrative(cards,currentTheme);
+    const spreadHtml = `<div class="spread-result-wrap"><div class="cards">${cards.map(c=>renderCard(c)).join('')}</div><div class="result"><div class="message-card"><span class="message-label">Главная суть расклада</span><p>${s.energy}</p></div><div class="highlight-grid"><div class="highlight"><div class="highlight-title">✨ ${themeData[currentTheme].anchors[0]}</div>${s.energy}</div><div class="highlight"><div class="highlight-title">🌙 ${themeData[currentTheme].anchors[1]}</div>${s.hidden}</div><div class="highlight"><div class="highlight-title">🔮 ${themeData[currentTheme].anchors[2]}</div>${s.result}</div></div><div class="story">${s.story}</div><div class="advice"><strong>Что важно сейчас:</strong><br><br>${s.advice}</div><div class="cta"><h3>Хочешь посмотреть глубже?</h3><p>Личный разбор помогает увидеть скрытые сценарии, точки напряжения и то, как изменить ход событий.</p><button type="button" class="hero-btn gold-btn" onclick="openBooking()">Записаться на личный разбор</button></div></div></div>`;
+    box.innerHTML=spreadHtml;
+    void hydrateTarotImages(box);
+    box.scrollIntoView({behavior:'smooth', block:'nearest'});
+    lastReadings.spread = `${cards.map(c=>c.name).join(' · ')}\n\nГлавная суть: ${s.energy}\nЧто скрыто: ${s.hidden}\nК чему всё идёт: ${s.result}\n\n${s.story}\n\nЧто важно сейчас: ${s.advice}`;
+  },950);
+}
+
+runSelfTests();
+</script>
+</body>
+</html>

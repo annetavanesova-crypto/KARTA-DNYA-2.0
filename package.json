@@ -1,0 +1,8 @@
+{
+  "name": "magia-peremen-taro",
+  "private": true,
+  "description": "Таро Уэйта — карта дня и расклады (статический сайт)",
+  "scripts": {
+    "start": "npx --yes serve . -l 3333"
+  }
+}
